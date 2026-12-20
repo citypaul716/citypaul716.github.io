@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互式学习馆</title>
+<meta name="description" content="个人交互式学习网页统一入口，自动同步 GitHub Pages 已发布站点。">
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem('learning-hub-theme');
+    if (saved === 'dark' || saved === 'light') {
+      document.documentElement.setAttribute('data-theme', saved);
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --bg-accent: #eef2ff;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --border: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-text: #ffffff;
+    --pill-active-bg: #0f172a;
+    --pill-active-text: #ffffff;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+    --focus-ring: rgba(37, 99, 235, 0.35);
+
+    /* 学科强调色（浅色模式） */
+    --c-chinese-bg: #fff1f2;
+    --c-chinese-text: #be123c;
+    --c-chinese-border: #fecdd3;
+    --c-chinese-bar: #e11d48;
+
+    --c-chemistry-bg: #f0fdfa;
+    --c-chemistry-text: #0f766e;
+    --c-chemistry-border: #99f6e4;
+    --c-chemistry-bar: #0d9488;
+
+    --c-history-bg: #eff6ff;
+    --c-history-text: #1d4ed8;
+    --c-history-border: #bfdbfe;
+    --c-history-bar: #2563eb;
+
+    --c-math-bg: #fff7ed;
+    --c-math-text: #c2410c;
+    --c-math-border: #fed7aa;
+    --c-math-bar: #ea580c;
+
+    --c-physics-bg: #f5f3ff;
+    --c-physics-text: #6d28d9;
+    --c-physics-border: #ddd6fe;
+    --c-physics-bar: #7c3aed;
+
+    --c-english-bg: #fefce8;
+    --c-english-text: #a16207;
+    --c-english-border: #fef08a;
+    --c-english-bar: #ca8a04;
+
+    --c-tool-bg: #ecfdf5;
+    --c-tool-text: #047857;
+    --c-tool-border: #a7f3d0;
+    --c-tool-bar: #059669;
+
+    --c-other-bg: #f1f5f9;
+    --c-other-text: #334155;
+    --c-other-border: #cbd5e1;
+    --c-other-bar: #64748b;
+
+    --c-auto-bg: #eef2ff;
+    --c-auto-text: #4338ca;
+    --c-auto-border: #c7d2fe;
+
+    --radius-lg: 18px;
+    --radius-md: 12px;
+    --radius-pill: 999px;
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-accent: #131c31;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --border: #243045;
+    --border-hover: #3b4b66;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-text: #0b1120;
+    --pill-active-bg: #f1f5f9;
+    --pill-active-text: #0f172a;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 16px 34px -12px rgba(0, 0, 0, 0.55), 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+    --focus-ring: rgba(96, 165, 250, 0.45);
+
+    /* 学科强调色（深色模式） */
+    --c-chinese-bg: rgba(244, 63, 94, 0.16);
+    --c-chinese-text: #fda4af;
+    --c-chinese-border: rgba(244, 63, 94, 0.34);
+    --c-chinese-bar: #fb7185;
+
+    --c-chemistry-bg: rgba(20, 184, 166, 0.16);
+    --c-chemistry-text: #5eead4;
+    --c-chemistry-border: rgba(20, 184, 166, 0.34);
+    --c-chemistry-bar: #2dd4bf;
+
+    --c-history-bg: rgba(59, 130, 246, 0.16);
+    --c-history-text: #93c5fd;
+    --c-history-border: rgba(59, 130, 246, 0.34);
+    --c-history-bar: #60a5fa;
+
+    --c-math-bg: rgba(249, 115, 22, 0.16);
+    --c-math-text: #fdba74;
+    --c-math-border: rgba(249, 115, 22, 0.34);
+    --c-math-bar: #fb923c;
+
+    --c-physics-bg: rgba(139, 92, 246, 0.18);
+    --c-physics-text: #c4b5fd;
+    --c-physics-border: rgba(139, 92, 246, 0.34);
+    --c-physics-bar: #a78bfa;
+
+    --c-english-bg: rgba(234, 179, 8, 0.16);
+    --c-english-text: #fde047;
+    --c-english-border: rgba(234, 179, 8, 0.32);
+    --c-english-bar: #facc15;
+
+    --c-tool-bg: rgba(16, 185, 129, 0.16);
+    --c-tool-text: #6ee7b7;
+    --c-tool-border: rgba(16, 185, 129, 0.34);
+    --c-tool-bar: #34d399;
+
+    --c-other-bg: rgba(148, 163, 184, 0.14);
+    --c-other-text: #cbd5e1;
+    --c-other-border: rgba(148, 163, 184, 0.28);
+    --c-other-bar: #94a3b8;
+
+    --c-auto-bg: rgba(99, 102, 241, 0.2);
+    --c-auto-text: #a5b4fc;
+    --c-auto-border: rgba(99, 102, 241, 0.38);
+  }
+
+  * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse 80% 420px at 50% -120px, var(--bg-accent), transparent 72%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* 顶部区域 */
+  header {
+    padding: 36px 0 22px;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb 0%, #0d9488 100%);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.55);
+  }
+
+  .brand-mark svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .total-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 14px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .theme-toggle svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* 控制栏 */
+  .controls {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .controls-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 1 1 260px;
+  }
+
+  .search-wrap svg {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 17px;
+    height: 17px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  #searchInput {
+    width: 100%;
+    padding: 10px 36px 10px 39px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font: inherit;
+    font-size: 14.5px;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  #searchInput::placeholder {
+    color: var(--text-muted);
+  }
+
+  #searchInput:focus {
+    background: var(--surface);
+    border-color: var(--primary);
+  }
+
+  .clear-search {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .clear-search.visible {
+    display: inline-flex;
+  }
+
+  .clear-search:hover {
+    background: var(--border);
+    color: var(--text);
+  }
+
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .sync-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    flex-shrink: 0;
+  }
+
+  .sync-dot.loading {
+    background: #3b82f6;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  .sync-dot.fallback {
+    background: #f59e0b;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .refresh-btn:hover:not(:disabled) {
+    border-color: var(--border-hover);
+    color: var(--text);
+    background: var(--surface-subtle);
+  }
+
+  .refresh-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .refresh-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .refresh-btn.spinning svg {
+    animation: spin 0.9s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .category-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .pill:hover {
+    border-color: var(--border-hover);
+    color: var(--text);
+  }
+
+  .pill[aria-pressed="true"] {
+    background: var(--pill-active-bg);
+    border-color: var(--pill-active-bg);
+    color: var(--pill-active-text);
+    font-weight: 600;
+  }
+
+  .pill-count {
+    font-size: 11.5px;
+    opacity: 0.72;
+  }
+
+  /* 卡片网格 */
+  main {
+    padding: 24px 0 48px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px 22px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--accent-bar, var(--c-other-bar));
+    opacity: 0.9;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-hover);
+  }
+
+  .card.accent-chinese {
+    --accent-bg: var(--c-chinese-bg);
+    --accent-text: var(--c-chinese-text);
+    --accent-border: var(--c-chinese-border);
+    --accent-bar: var(--c-chinese-bar);
+  }
+  .card.accent-chemistry {
+    --accent-bg: var(--c-chemistry-bg);
+    --accent-text: var(--c-chemistry-text);
+    --accent-border: var(--c-chemistry-border);
+    --accent-bar: var(--c-chemistry-bar);
+  }
+  .card.accent-history {
+    --accent-bg: var(--c-history-bg);
+    --accent-text: var(--c-history-text);
+    --accent-border: var(--c-history-border);
+    --accent-bar: var(--c-history-bar);
+  }
+  .card.accent-math {
+    --accent-bg: var(--c-math-bg);
+    --accent-text: var(--c-math-text);
+    --accent-border: var(--c-math-border);
+    --accent-bar: var(--c-math-bar);
+  }
+  .card.accent-physics {
+    --accent-bg: var(--c-physics-bg);
+    --accent-text: var(--c-physics-text);
+    --accent-border: var(--c-physics-border);
+    --accent-bar: var(--c-physics-bar);
+  }
+  .card.accent-english {
+    --accent-bg: var(--c-english-bg);
+    --accent-text: var(--c-english-text);
+    --accent-border: var(--c-english-border);
+    --accent-bar: var(--c-english-bar);
+  }
+  .card.accent-tool {
+    --accent-bg: var(--c-tool-bg);
+    --accent-text: var(--c-tool-text);
+    --accent-border: var(--c-tool-border);
+    --accent-bar: var(--c-tool-bar);
+  }
+  .card.accent-other {
+    --accent-bg: var(--c-other-bg);
+    --accent-text: var(--c-other-text);
+    --accent-border: var(--c-other-border);
+    --accent-bar: var(--c-other-bar);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+  }
+
+  .card-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .subject-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .auto-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--c-auto-bg);
+    border: 1px solid var(--c-auto-border);
+    color: var(--c-auto-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .card-title {
+    margin: 0 0 8px;
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .card-title a:hover {
+    color: var(--primary);
+  }
+
+  .card-desc {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .tag {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 2px 9px;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .open-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--primary-text);
+    font-size: 13.5px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .open-btn:hover {
+    background: var(--primary-hover);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .repo-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--border-hover);
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .repo-link:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  /* 空状态 */
+  .empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+    padding: 46px 24px;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .empty-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .empty h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .empty p {
+    margin: 0 0 16px;
+    font-size: 14px;
+  }
+
+  .reset-btn {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--border-hover);
+  }
+
+  /* 页脚 */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 22px 0 36px;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  footer p {
+    margin: 4px 0;
+  }
+
+  footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-hover);
+  }
+
+  footer a:hover {
+    color: var(--text);
+  }
+
+  @media (max-width: 640px) {
+    header {
+      padding: 24px 0 16px;
+    }
+    .header-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .theme-toggle {
+      align-self: flex-start;
+    }
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .card {
+      padding: 18px 18px 16px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M8 7h8"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="title-line">
+              <h1>交互式学习馆</h1>
+              <span class="total-badge" id="totalBadge">共 3 个网页</span>
+            </div>
+            <p class="subtitle">个人交互式学习网页统一入口 · 自动同步 GitHub Pages</p>
+          </div>
+        </div>
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色或浅色模式">
+          <span id="themeIcon" aria-hidden="true"></span>
+          <span id="themeLabel">深色模式</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="搜索与筛选">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="搜索网页名称、学科或关键词..." autocomplete="off">
+          <button type="button" class="clear-search" id="clearSearch" aria-label="清空搜索">×</button>
+        </div>
+        <div class="sync-bar">
+          <span class="sync-status">
+            <span class="sync-dot loading" id="syncDot" aria-hidden="true"></span>
+            <span id="syncText">正在同步 GitHub Pages...</span>
+          </span>
+          <button type="button" class="refresh-btn" id="refreshBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+              <path d="M21 3v6h-6"></path>
+            </svg>
+            <span>刷新列表</span>
+          </button>
+        </div>
+      </div>
+      <div class="category-pills" id="categoryPills" role="group" aria-label="按学科分类筛选"></div>
+    </section>
+
+    <main>
+      <div class="grid" id="siteGrid" aria-live="polite"></div>
+    </main>
+
+    <footer>
+      <p>新发布的 GitHub Pages 公开仓库刷新即可自动收录（填写仓库简介和 Topics 可自动显示说明与分类）。</p>
+      <p>托管于 <a href="https://github.com/citypaul716" target="_blank" rel="noopener">github.com/citypaul716</a> · 收藏本页 <strong>citypaul716.github.io</strong> 即可直达全部网页</p>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  var GITHUB_USER = 'citypaul716';
+  var THEME_KEY = 'learning-hub-theme';
+  var CACHE_KEY = 'learning-hub-gh-cache-v1';
+
+  var CURATED_ORDER = [
+    'tongbian-gushiwen',
+    'periodic-table',
+    'battles-timeline'
+  ];
+
+  var CURATED_SITES = {
+    'tongbian-gushiwen': {
+      repo: 'tongbian-gushiwen',
+      title: '统编语文古诗文篇目',
+      category: '语文',
+      accent: 'chinese',
+      icon: '📜',
+      desc: '统编版语文 1–12 年级课本全部 325 篇古诗文清单与原文，支持年级柱状图筛选、体裁筛选、高中背诵 72 篇标记与全文检索。',
+      tags: ['中小学', '325篇原文', '高中背诵'],
+      url: 'https://citypaul716.github.io/tongbian-gushiwen/',
+      repoUrl: 'https://github.com/citypaul716/tongbian-gushiwen'
+    },
+    'periodic-table': {
+      repo: 'periodic-table',
+      title: '化学元素周期表',
+      category: '化学',
+      accent: 'chemistry',
+      icon: '⚛️',
+      desc: '标准 18 列交互式化学元素周期表，柔和护眼科学分类配色，支持元素分类高亮、中英文/符号/原子序数检索与属性详情。',
+      tags: ['118种元素', '分类高亮', '快速检索'],
+      url: 'https://citypaul716.github.io/periodic-table/',
+      repoUrl: 'https://github.com/citypaul716/periodic-table'
+    },
+    'battles-timeline': {
+      repo: 'battles-timeline',
+      title: '中外战役对照年表',
+      category: '历史',
+      accent: 'history',
+      icon: '⚔️',
+      desc: '中国 159 场与世界 137 场历史重要战役对照时间轴，顶部总览轴可定位跳转，支持范围、战役类型与高中历史重点筛选。',
+      tags: ['296场战役', '对照时间轴', '高中重点'],
+      url: 'https://citypaul716.github.io/battles-timeline/',
+      repoUrl: 'https://github.com/citypaul716/battles-timeline'
+    }
+  };
+
+  var TOPIC_CATEGORY_MAP = [
+    { match: ['chinese', '语文', 'poetry', 'guwen', 'gushiwen'], category: '语文', accent: 'chinese', icon: '📜' },
+    { match: ['chemistry', '化学', 'periodic-table', 'element'], category: '化学', accent: 'chemistry', icon: '⚛️' },
+    { match: ['history', '历史', 'timeline', 'battle'], category: '历史', accent: 'history', icon: '⚔️' },
+    { match: ['math', 'mathematics', '数学'], category: '数学', accent: 'math', icon: '📐' },
+    { match: ['physics', '物理'], category: '物理', accent: 'physics', icon: '🧲' },
+    { match: ['english', '英语'], category: '英语', accent: 'english', icon: '🔤' },
+    { match: ['tool', 'tools', 'utility', '工具'], category: '工具', accent: 'tool', icon: '🧰' }
+  ];
+
+  var state = {
+    sites: [],
+    selectedCategory: '全部',
+    searchQuery: '',
+    isSyncing: false
+  };
+
+  var dom = {
+    totalBadge: document.getElementById('totalBadge'),
+    themeToggle: document.getElementById('themeToggle'),
+    themeIcon: document.getElementById('themeIcon'),
+    themeLabel: document.getElementById('themeLabel'),
+    searchInput: document.getElementById('searchInput'),
+    clearSearch: document.getElementById('clearSearch'),
+    syncDot: document.getElementById('syncDot'),
+    syncText: document.getElementById('syncText'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    categoryPills: document.getElementById('categoryPills'),
+    siteGrid: document.getElementById('siteGrid')
+  };
+
+  var MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  var SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+
+  function applyTheme(theme) {
+    var next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (e) {}
+    if (next === 'dark') {
+      dom.themeIcon.innerHTML = SUN_SVG;
+      dom.themeLabel.textContent = '浅色模式';
+    } else {
+      dom.themeIcon.innerHTML = MOON_SVG;
+      dom.themeLabel.textContent = '深色模式';
+    }
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeUrl(url) {
+    var s = String(url || '').trim();
+    if (/^https?:\/\//i.test(s)) return s;
+    return '#';
+  }
+
+  function inferMetaFromTopics(topics) {
+    var list = Array.isArray(topics) ? topics : [];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase();
+      for (var j = 0; j < TOPIC_CATEGORY_MAP.length; j++) {
+        var entry = TOPIC_CATEGORY_MAP[j];
+        if (entry.match.indexOf(t) !== -1) {
+          return entry;
+        }
+      }
+    }
+    return { category: '新收录', accent: 'other', icon: '🌐' };
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var y = d.getFullYear();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+
+  function cloneCurated(item) {
+    return {
+      repo: item.repo,
+      title: item.title,
+      category: item.category,
+      accent: item.accent,
+      icon: item.icon,
+      desc: item.desc,
+      tags: item.tags.slice(),
+      url: item.url,
+      repoUrl: item.repoUrl,
+      updatedAt: item.updatedAt || '',
+      autoDiscovered: false
+    };
+  }
+
+  function buildSitesFromRepos(repos) {
+    var byRepo = {};
+    for (var i = 0; i < CURATED_ORDER.length; i++) {
+      var key = CURATED_ORDER[i];
+      byRepo[key] = cloneCurated(CURATED_SITES[key]);
+    }
+
+    var discovered = [];
+    if (Array.isArray(repos)) {
+      for (var r = 0; r < repos.length; r++) {
+        var repo = repos[r];
+        if (!repo || !repo.name) continue;
+        if (repo.has_pages !== true) continue;
+        var lower = repo.name.toLowerCase();
+        if (lower === (GITHUB_USER + '.github.io').toLowerCase()) continue;
+
+        var updatedAt = repo.pushed_at || repo.updated_at || '';
+        if (byRepo[repo.name]) {
+          byRepo[repo.name].updatedAt = updatedAt;
+          if (Array.isArray(repo.topics) && repo.topics.length) {
+            for (var t = 0; t < repo.topics.length; t++) {
+              var topic = repo.topics[t];
+              if (byRepo[repo.name].tags.indexOf(topic) === -1 && byRepo[repo.name].tags.length < 4) {
+                byRepo[repo.name].tags.push(topic);
+              }
+            }
+          }
+        } else {
+          var meta = inferMetaFromTopics(repo.topics);
+          var pageUrl = (repo.homepage && /^https?:\/\//i.test(repo.homepage))
+            ? repo.homepage
+            : 'https://' + GITHUB_USER + '.github.io/' + encodeURIComponent(repo.name) + '/';
+          discovered.push({
+            repo: repo.name,
+            title: repo.name,
+            category: meta.category,
+            accent: meta.accent,
+            icon: meta.icon,
+            desc: repo.description || 'GitHub Pages 交互式网页',
+            tags: (Array.isArray(repo.topics) && repo.topics.length) ? repo.topics.slice(0, 3) : ['自动收录'],
+            url: pageUrl,
+            repoUrl: repo.html_url || ('https://github.com/' + GITHUB_USER + '/' + encodeURIComponent(repo.name)),
+            updatedAt: updatedAt,
+            autoDiscovered: true
+          });
+        }
+      }
+    }
+
+    discovered.sort(function (a, b) {
+      return String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''));
+    });
+
+    var result = [];
+    for (var k = 0; k < CURATED_ORDER.length; k++) {
+      result.push(byRepo[CURATED_ORDER[k]]);
+    }
+    return result.concat(discovered);
+  }
+
+  function loadCachedRepos() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.repos)) {
+        return parsed;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function saveCachedRepos(repos) {
+    try {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({
+        savedAt: new Date().toISOString(),
+        repos: repos
+      }));
+    } catch (e) {}
+  }
+
+  function setSyncStatus(mode, text) {
+    dom.syncDot.className = 'sync-dot' + (mode ? ' ' + mode : '');
+    dom.syncText.textContent = text;
+  }
+
+  function getCategories() {
+    var counts = { '全部': state.sites.length };
+    var order = ['全部'];
+    for (var i = 0; i < state.sites.length; i++) {
+      var cat = state.sites[i].category || '新收录';
+      if (!counts[cat]) {
+        counts[cat] = 0;
+        order.push(cat);
+      }
+      counts[cat]++;
+    }
+    return { order: order, counts: counts };
+  }
+
+  function renderCategories() {
+    var info = getCategories();
+    if (info.order.indexOf(state.selectedCategory) === -1) {
+      state.selectedCategory = '全部';
+    }
+    var html = '';
+    for (var i = 0; i < info.order.length; i++) {
+      var cat = info.order[i];
+      var active = cat === state.selectedCategory ? 'true' : 'false';
+      html += '<button type="button" class="pill" data-category="' + escapeHtml(cat) + '" aria-pressed="' + active + '">' +
+        '<span>' + escapeHtml(cat) + '</span>' +
+        '<span class="pill-count">' + info.counts[cat] + '</span>' +
+        '</button>';
+    }
+    dom.categoryPills.innerHTML = html;
+  }
+
+  function getFilteredSites() {
+    var q = state.searchQuery.trim().toLowerCase();
+    return state.sites.filter(function (site) {
+      if (state.selectedCategory !== '全部' && site.category !== state.selectedCategory) {
+        return false;
+      }
+      if (!q) return true;
+      var haystack = [
+        site.title,
+        site.repo,
+        site.category,
+        site.desc,
+        (site.tags || []).join(' ')
+      ].join(' ').toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    });
+  }
+
+  function renderGrid() {
+    dom.totalBadge.textContent = '共 ' + state.sites.length + ' 个网页';
+    var filtered = getFilteredSites();
+    if (filtered.length === 0) {
+      dom.siteGrid.innerHTML =
+        '<div class="empty">' +
+        '<div class="empty-icon" aria-hidden="true">🔍</div>' +
+        '<h3>没有找到匹配的网页</h3>' +
+        '<p>试试换个关键词，或者切回“全部”分类查看所有已收录网页。</p>' +
+        '<button type="button" class="reset-btn" id="resetFiltersBtn">清除筛选</button>' +
+        '</div>';
+      var resetBtn = document.getElementById('resetFiltersBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          state.selectedCategory = '全部';
+          state.searchQuery = '';
+          dom.searchInput.value = '';
+          dom.clearSearch.classList.remove('visible');
+          renderAll();
+        });
+      }
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var site = filtered[i];
+      var dateStr = formatDate(site.updatedAt);
+      var tagsHtml = '';
+      if (Array.isArray(site.tags)) {
+        for (var j = 0; j < site.tags.length; j++) {
+          tagsHtml += '<span class="tag">' + escapeHtml(site.tags[j]) + '</span>';
+        }
+      }
+      var autoBadge = site.autoDiscovered ? '<span class="auto-pill">自动收录</span>' : '';
+      html +=
+        '<article class="card accent-' + escapeHtml(site.accent || 'other') + '">' +
+          '<div class="card-head">' +
+            '<div class="card-icon" aria-hidden="true">' + escapeHtml(site.icon || '🌐') + '</div>' +
+            '<div class="card-badges">' +
+              autoBadge +
+              '<span class="subject-pill">' + escapeHtml(site.category) + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<h2 class="card-title"><a href="' + escapeHtml(safeUrl(site.url)) + '" target="_blank" rel="noopener">' + escapeHtml(site.title) + '</a></h2>' +
+          '<p class="card-desc">' + escapeHtml(site.desc) + '</p>' +
+          '<div class="card-tags">' + tagsHtml + '</div>' +
+          '<div class="card-footer">' +
+            '<a class="open-btn" href="' + escapeHtml(safeUrl(site.url)) + '" target="_blank" rel="noopener">打开网页 →</a>' +
+            '<div class="card-meta">' +
+              (dateStr ? '<span title="最近更新">' + escapeHtml(dateStr) + '</span>' : '') +
+              '<a class="repo-link" href="' + escapeHtml(safeUrl(site.repoUrl)) + '" target="_blank" rel="noopener">仓库</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }
+    dom.siteGrid.innerHTML = html;
+  }
+
+  function renderAll() {
+    renderCategories();
+    renderGrid();
+  }
+
+  function syncFromGitHub(isManual) {
+    if (state.isSyncing) return;
+    state.isSyncing = true;
+    dom.refreshBtn.disabled = true;
+    dom.refreshBtn.classList.add('spinning');
+    setSyncStatus('loading', isManual ? '正在刷新列表...' : '正在同步 GitHub Pages...');
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 6000) : null;
+    var apiUrl = 'https://api.github.com/users/' + GITHUB_USER + '/repos?per_page=100&sort=updated';
+
+    fetch(apiUrl, {
+      headers: { 'Accept': 'application/vnd.github+json' },
+      signal: controller ? controller.signal : undefined
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (repos) {
+        if (!Array.isArray(repos)) throw new Error('Invalid payload');
+        var minimal = repos.map(function (r) {
+          return {
+            name: r.name,
+            has_pages: r.has_pages,
+            description: r.description,
+            topics: Array.isArray(r.topics) ? r.topics : [],
+            homepage: r.homepage,
+            html_url: r.html_url,
+            pushed_at: r.pushed_at,
+            updated_at: r.updated_at
+          };
+        });
+        saveCachedRepos(minimal);
+        state.sites = buildSitesFromRepos(minimal);
+        renderAll();
+        var autoCount = state.sites.filter(function (s) { return s.autoDiscovered; }).length;
+        var extra = autoCount > 0 ? ('（含 ' + autoCount + ' 个自动收录）') : '';
+        setSyncStatus('', '已同步 · 共 ' + state.sites.length + ' 个网页' + extra);
+      })
+      .catch(function () {
+        var cached = loadCachedRepos();
+        state.sites = buildSitesFromRepos(cached ? cached.repos : []);
+        renderAll();
+        setSyncStatus('fallback', '离线/缓存模式 · 共 ' + state.sites.length + ' 个网页');
+      })
+      .finally(function () {
+        if (timer) clearTimeout(timer);
+        state.isSyncing = false;
+        dom.refreshBtn.disabled = false;
+        dom.refreshBtn.classList.remove('spinning');
+      });
+  }
+
+  // 初始化主题
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+  dom.themeToggle.addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+
+  // 搜索
+  dom.searchInput.addEventListener('input', function () {
+    state.searchQuery = dom.searchInput.value;
+    dom.clearSearch.classList.toggle('visible', state.searchQuery.length > 0);
+    renderGrid();
+  });
+
+  dom.clearSearch.addEventListener('click', function () {
+    state.searchQuery = '';
+    dom.searchInput.value = '';
+    dom.clearSearch.classList.remove('visible');
+    dom.searchInput.focus();
+    renderGrid();
+  });
+
+  // 分类筛选
+  dom.categoryPills.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-category]');
+    if (!btn) return;
+    state.selectedCategory = btn.getAttribute('data-category');
+    renderAll();
+  });
+
+  // 手动刷新
+  dom.refreshBtn.addEventListener('click', function () {
+    syncFromGitHub(true);
+  });
+
+  // 立即用内置 + 本地缓存渲染（秒开不白屏），随后静默同步 GitHub API
+  var initialCache = loadCachedRepos();
+  state.sites = buildSitesFromRepos(initialCache ? initialCache.repos : []);
+  renderAll();
+  syncFromGitHub(false);
+})();
+</script>
+</body>
+</html>
