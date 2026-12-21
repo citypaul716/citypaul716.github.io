@@ -999,6 +999,7 @@
   function safeUrl(url) {
     var s = String(url || '').trim();
     if (/^https?:\/\//i.test(s)) return s;
+    if (/^(\.\/|\/(?!\/))/.test(s)) return s;
     return '#';
   }
 
