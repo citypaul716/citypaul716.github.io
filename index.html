@@ -874,7 +874,7 @@
 
     <footer>
       <p>新发布的 GitHub Pages 公开仓库刷新即可自动收录（填写仓库简介和 Topics 可自动显示说明与分类）。</p>
-      <p>托管于 <a href="https://github.com/citypaul716" target="_blank" rel="noopener">github.com/citypaul716</a> · 收藏本页 <strong>citypaul716.github.io</strong> 即可直达全部网页</p>
+      <p>托管于 <a href="https://github.com/citypaul716" target="_blank" rel="noopener">github.com/citypaul716</a> · 收藏本页 <strong>study.citypaul.top</strong> 即可直达全部网页</p>
     </footer>
   </div>
 
@@ -900,7 +900,7 @@
       icon: '📜',
       desc: '统编版语文 1–12 年级课本全部 325 篇古诗文清单与原文，支持年级柱状图筛选、体裁筛选、高中背诵 72 篇标记与全文检索。',
       tags: ['中小学', '325篇原文', '高中背诵'],
-      url: 'https://citypaul716.github.io/tongbian-gushiwen/',
+      url: './tongbian-gushiwen/',
       repoUrl: 'https://github.com/citypaul716/tongbian-gushiwen'
     },
     'periodic-table': {
@@ -911,7 +911,7 @@
       icon: '⚛️',
       desc: '标准 18 列交互式化学元素周期表，柔和护眼科学分类配色，支持元素分类高亮、中英文/符号/原子序数检索与属性详情。',
       tags: ['118种元素', '分类高亮', '快速检索'],
-      url: 'https://citypaul716.github.io/periodic-table/',
+      url: './periodic-table/',
       repoUrl: 'https://github.com/citypaul716/periodic-table'
     },
     'battles-timeline': {
@@ -922,7 +922,7 @@
       icon: '⚔️',
       desc: '中国 159 场与世界 137 场历史重要战役对照时间轴，顶部总览轴可定位跳转，支持范围、战役类型与高中历史重点筛选。',
       tags: ['296场战役', '对照时间轴', '高中重点'],
-      url: 'https://citypaul716.github.io/battles-timeline/',
+      url: './battles-timeline/',
       repoUrl: 'https://github.com/citypaul716/battles-timeline'
     },
     'english-vocab': {
@@ -933,7 +933,7 @@
       icon: '🔤',
       desc: '识别英文练习照片中的荧光笔生词，支持手机卡片滑卡复习、SM-2 间隔重复、原图例句、词根词缀串记、拼写听写与发音。',
       tags: ['卡片滑卡', '词根词缀', '原图例句'],
-      url: 'https://citypaul716.github.io/english-vocab/',
+      url: './english-vocab/',
       repoUrl: 'https://github.com/citypaul716/english-vocab'
     }
   };
@@ -1073,7 +1073,7 @@
           var meta = inferMetaFromTopics(repo.topics);
           var pageUrl = (repo.homepage && /^https?:\/\//i.test(repo.homepage))
             ? repo.homepage
-            : 'https://' + GITHUB_USER + '.github.io/' + encodeURIComponent(repo.name) + '/';
+            : location.origin + '/' + encodeURIComponent(repo.name) + '/';
           discovered.push({
             repo: repo.name,
             title: repo.name,
