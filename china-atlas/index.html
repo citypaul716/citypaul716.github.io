@@ -59,19 +59,17 @@ aside{gap:7px;padding:12px}fieldset{gap:2px 8px}#results{flex:1 0 120px}#card{ma
 #solution[open]{background:#e8f2e8;border-radius:5px;padding:2px 7px 8px}
 #card{max-height:68%}
 @media(max-width:660px){#card{max-height:39%}#card #lesson{margin-top:5px;padding-top:4px}}
-#card{position:relative;inset:auto;width:100%;max-width:none;max-height:none;flex:none;padding:10px 12px;background:#f0f7f0;box-shadow:none}
-#card h2{margin:2px 22px 8px 0}
-#card .row{margin-bottom:8px}
+#card{position:absolute;top:14px;left:14px;z-index:4;width:min(300px,calc(100% - 86px));max-height:min(58%,calc(100% - 245px));overflow:auto;padding:11px 13px;background:#fffdf5f2;backdrop-filter:blur(4px);border:1px solid #b4c7bd;border-radius:9px;box-shadow:0 4px 16px #24484426}
+#card h2{margin:2px 28px 6px 0}
+#card .row{margin-bottom:6px}
 #card button{font-weight:600}
-@media(max-width:650px){#map{height:51dvh;min-height:270px}#sidebar{overflow:visible}}
+@media(max-width:650px){#map{height:58dvh;min-height:320px}#card{top:10px;left:10px;width:min(275px,calc(100% - 68px));max-height:54%;padding:8px 10px}}
 </style>
 </head>
 <body>
 <header><h1>中国山川河流互动图</h1><p>拖动平移 · 滚轮或双指缩放 · 点击查看</p></header>
 <main>
-<aside id="sidebar" aria-label="图层与地名"><article id="card" hidden><button id="close" aria-label="关闭详情">×</button><small id="kind"></small><h2 id="name"></h2><div class="row"><button id="locate">全国定位</button><button id="inspect">放大看范围</button></div><p id="detail"></p><section id="lesson" hidden><strong>高中地理 · 读图思考</strong><p id="question"></p>
-<details id="solution"><summary>查看解析</summary><p id="reason"></p></details></section>
-<div id="related"></div></article>
+<aside id="sidebar" aria-label="图层与地名">
 <input id="search" type="search" aria-label="搜索地名或水系" placeholder="搜索地名或水系，如长江、青海湖">
 <select id="group" aria-label="按类别或水系筛选"><option value="">全部类别与水系</option><option value="流域目录">流域目录（44）</option></select>
 <fieldset id="layers"><legend>地图图层</legend>
@@ -104,7 +102,9 @@ aside{gap:7px;padding:12px}fieldset{gap:2px 8px}#results{flex:1 0 120px}#card{ma
 <section id="map" aria-label="中国及周边自然地理地图">
 <canvas id="surface" tabindex="0" aria-label="交互地图。使用方向键平移，加减号缩放，Home 复位，也可从地名列表选择。"></canvas>
 <div class="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">－</button><button id="reset">全图</button></div>
-
+<article id="card" hidden><button id="close" aria-label="关闭详情">×</button><small id="kind"></small><h2 id="name"></h2><div class="row"><button id="locate">全国定位</button><button id="inspect">放大看范围</button></div><p id="detail"></p><section id="lesson" hidden><strong>高中地理 · 读图思考</strong><p id="question"></p>
+<details id="solution"><summary>查看解析</summary><p id="reason"></p></details></section>
+<div id="related"></div></article>
 <div class="key"><span><b class="blue">━</b>河道</span><span><b class="blue">▧</b>流域</span><span><b class="blue">■</b>湖泊与水库</span><span><b class="brown">▲</b>山峰</span><span><b class="brown" style="display:inline-block;width:18px;height:8px;background:radial-gradient(#98613888,transparent 72%)"></b>走向</span><span><b style="color:#8b586b">▧</b>范围（估算）</span></div>
 <div id="coords">北 ↑</div>
 </section>
