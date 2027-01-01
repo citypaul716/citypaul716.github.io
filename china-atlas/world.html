@@ -41,10 +41,11 @@ canvas:active{cursor:grabbing}
 .tools{position:absolute;top:14px;right:14px;display:grid;gap:5px;z-index:3}
 .tools button,#close{min-width:40px;min-height:36px;background:#fffdf5;border:1px solid #a9bcb5;border-radius:7px;font-weight:700}
 .tools button:hover,#close:hover{background:#e2f1e8}
-#card{position:absolute;top:14px;left:14px;z-index:4;width:min(310px,calc(100% - 86px));max-height:min(68%,calc(100% - 80px));overflow:auto;padding:11px 13px;background:#fffdf5f2;backdrop-filter:blur(4px);border:1px solid #b4c7bd;border-radius:9px;box-shadow:0 4px 16px #24484426}
-#card h2{font-size:18px;margin:2px 28px 6px 0}
+#card{position:relative;width:100%;flex:none;padding:12px 13px;background:linear-gradient(180deg,#edf7f2 0%,#f7fbf8 100%);border:1px solid #9cc2b5;border-left:4px solid #126f68;border-radius:10px;box-shadow:0 3px 12px rgba(25,58,54,.10)}
+#card #kind{display:inline-block;padding:1px 8px;border-radius:999px;background:#d6ebe3;color:#115750;font-weight:600;font-size:11.5px;margin-bottom:4px}
+#card h2{font-size:18px;margin:2px 28px 6px 0;color:#143632}
 #card p{margin:5px 0 0;font-size:13px;line-height:1.6}
-#card .row{margin-bottom:6px}
+#card .row{margin-bottom:8px}
 #card button{font-weight:600}
 #close{position:absolute;right:6px;top:6px;min-width:27px;min-height:26px}
 #lesson{margin-top:10px;border-top:1px solid #d5ddcf;padding-top:8px}
@@ -55,14 +56,16 @@ canvas:active{cursor:grabbing}
 .key span{display:inline-flex;align-items:center;gap:4px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 @media(max-width:650px){
-  header{padding:10px 13px}
+  header{padding:9px 12px;gap:8px}
+  h1{font-size:18px}
+  .switch-btn{font-size:12px;padding:4px 10px}
   header p{display:none}
-  main{height:auto;display:flex;flex-direction:column}
-  #map{order:-1;height:56dvh;min-height:310px}
-  aside{border:0;padding:12px}
+  main{height:auto;display:flex;flex-direction:column;width:100%;max-width:100%}
+  #map{order:-1;height:52dvh;min-height:280px;width:100%}
+  aside{border:0;padding:12px;overflow:visible;width:100%;max-width:100%;min-width:0}
   #results{max-height:240px}
-  #card{top:10px;left:10px;width:min(275px,calc(100% - 68px));max-height:58%;padding:8px 10px}
-  #card h2{font-size:15px}
+  #card{width:100%;max-width:100%}
+  #card h2{font-size:16px}
 }
 </style>
 </head>
@@ -76,6 +79,18 @@ canvas:active{cursor:grabbing}
 </header>
 <main>
 <aside id="sidebar" aria-label="图层与地名">
+  <article id="card" hidden>
+    <button id="close" aria-label="关闭详情">×</button>
+    <small id="kind"></small>
+    <h2 id="name"></h2>
+    <div class="row"><button id="locate">全球定位</button><button id="inspect">放大看范围</button></div>
+    <p id="detail"></p>
+    <section id="lesson" hidden>
+      <strong>高中地理 · 读图思考</strong>
+      <p id="question"></p>
+      <details id="solution"><summary>查看解析</summary><p id="reason"></p></details>
+    </section>
+  </article>
   <input id="search" type="search" aria-label="搜索世界地名" placeholder="搜索地名或关键词，如安第斯、尼罗河">
   <select id="continent" aria-label="按大洲筛选">
     <option value="">全部大洲与区域</option>
@@ -109,18 +124,6 @@ canvas:active{cursor:grabbing}
 <section id="map" aria-label="世界自然地理互动地图">
   <canvas id="surface" tabindex="0" aria-label="世界互动地图"></canvas>
   <div class="tools"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">－</button><button id="reset">全球</button></div>
-  <article id="card" hidden>
-    <button id="close" aria-label="关闭详情">×</button>
-    <small id="kind"></small>
-    <h2 id="name"></h2>
-    <div class="row"><button id="locate">全球定位</button><button id="inspect">放大看范围</button></div>
-    <p id="detail"></p>
-    <section id="lesson" hidden>
-      <strong>高中地理 · 读图思考</strong>
-      <p id="question"></p>
-      <details id="solution"><summary>查看解析</summary><p id="reason"></p></details>
-    </section>
-  </article>
   <div class="key">
     <span><i class="dot" style="background:#7d4f2a"></i>山脉</span>
     <span><i class="dot" style="background:#1478a8"></i>河流/湖泊</span>
@@ -210,6 +213,13 @@ function globalView() {
   scale = minScale;
   ox = width / 2 - 12 * scale;
   oy = height / 2 - worldY(14) * scale;
+  requestDraw();
+}
+
+function panToItem(it) {
+  const [l, t, r, b] = it._bounds;
+  ox = width / 2 - (l + r) / 2 * scale;
+  oy = height / 2 - (t + b) / 2 * scale;
   requestDraw();
 }
 
@@ -425,8 +435,9 @@ function show(item, zoom = false) {
   byId('question').textContent = item.question || '';
   byId('reason').textContent = item.answer || '';
   byId('solution').open = false;
+  byId('sidebar').scrollTop = 0;
   updateResults();
-  if (zoom) zoomToItem(item); else globalView();
+  if (zoom) zoomToItem(item); else panToItem(item);
 }
 
 function closeCard() {
