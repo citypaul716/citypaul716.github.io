@@ -152,6 +152,13 @@ const COLORS = {
 
 let width = 0, height = 0, dpr = 1, minScale = 1, scale = 1, ox = 0, oy = 0;
 let selected = null, density = 'normal', labels = [], pending = false;
+const textWidths = new Map();
+function textWidth(font, str) {
+  const k = font + '|' + str;
+  let w = textWidths.get(k);
+  if (w === undefined) { ctx.font = font; w = ctx.measureText(str).width; textWidths.set(k, w); }
+  return w;
+}
 
 const worldX = lon => lon;
 const worldY = lat => -lat * 1.12;
@@ -374,8 +381,9 @@ function draw() {
     const showLbl = active || density === 'full' || (density === 'normal' && (it.major || scale > minScale * 1.45)) || (density === 'simple' && it.major && scale >= minScale);
     if (!showLbl) continue;
 
-    ctx.font = active ? 'bold 13px "Microsoft YaHei UI",sans-serif' : (it.major ? '600 11.5px "Microsoft YaHei UI",sans-serif' : '11px "Microsoft YaHei UI",sans-serif');
-    const tw = ctx.measureText(it.name).width;
+    const font = active ? 'bold 13px "Microsoft YaHei UI",sans-serif' : (it.major ? '600 11.5px "Microsoft YaHei UI",sans-serif' : '11px "Microsoft YaHei UI",sans-serif');
+    ctx.font = font;
+    const tw = textWidth(font, it.name);
     const th = active ? 18 : 15;
     let box = null;
     for (const [dx, dy] of [[8, -6], [-tw - 8, -6], [-tw / 2, -16], [-tw / 2, 14]]) {
@@ -530,9 +538,10 @@ canvas.addEventListener('wheel', e => {
 }, { passive: false });
 
 new ResizeObserver(() => {
-  if (width === canvas.clientWidth && height === canvas.clientHeight && dpr === Math.min(2, window.devicePixelRatio || 1)) return;
+  const targetDpr = Math.min((window.innerWidth || 1024) <= 768 ? 1.5 : 2, window.devicePixelRatio || 1);
+  if (width === canvas.clientWidth && height === canvas.clientHeight && dpr === targetDpr) return;
   width = canvas.clientWidth; height = canvas.clientHeight;
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  dpr = targetDpr;
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   minScale = Math.min((width - 24) / 356, (height - 24) / 164);
   globalView();
