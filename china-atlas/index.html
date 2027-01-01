@@ -8,7 +8,10 @@
 :root{color-scheme:light;--ink:#1d3735;--muted:#526763;--line:#dce4dc;--paper:#faf9f3;--accent:#126f68}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:14px/1.5 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid #0c827b;outline-offset:2px}
-header{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:15px 28px;background:#193a36;color:#fffdf0}
+header{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:12px 24px;background:#193a36;color:#fffdf0;flex-wrap:wrap}
+.head-left{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.switch-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;background:#265852;color:#fffdf0;text-decoration:none;font-size:13px;font-weight:600;border:1px solid #4d8a81;white-space:nowrap}
+.switch-btn:hover{background:#316d65}
 h1{margin:0;font-size:clamp(20px,3vw,28px);letter-spacing:.06em}header p{margin:0;color:#c8dbd3;font-size:13px}
 main{display:grid;grid-template-columns:294px minmax(0,1fr);height:calc(100dvh - 72px);min-height:480px}
 aside{overflow:auto;display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line);padding:16px;gap:12px}
@@ -67,7 +70,7 @@ aside{gap:7px;padding:12px}fieldset{gap:2px 8px}#results{flex:1 0 120px}#card{ma
 </style>
 </head>
 <body>
-<header><h1>中国山川河流互动图</h1><p>拖动平移 · 滚轮或双指缩放 · 点击查看</p></header>
+<header><div class="head-left"><h1>中国山川河流互动图</h1><p>拖动平移 · 滚轮或双指缩放 · 点击查看</p></div><a class="switch-btn" href="./world.html">🌍 切换世界地理图</a></header>
 <main>
 <aside id="sidebar" aria-label="图层与地名">
 <input id="search" type="search" aria-label="搜索地名或水系" placeholder="搜索地名或水系，如长江、青海湖">
