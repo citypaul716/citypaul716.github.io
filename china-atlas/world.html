@@ -144,13 +144,13 @@ const checks = [...document.querySelectorAll('#layers input')];
 const visible = k => checks.find(c => c.value === k)?.checked ?? true;
 
 const COLORS = {
-  '山脉': { fill: 'rgba(130,86,48,0.22)', stroke: '#7d4f2a', text: '#5c3416' },
-  '河流': { fill: 'rgba(20,120,168,0.20)', stroke: '#1478a8', text: '#0d567a' },
-  '湖泊': { fill: 'rgba(38,142,188,0.45)', stroke: '#0f6a94', text: '#0b4f70' },
-  '高原': { fill: 'rgba(176,120,64,0.22)', stroke: '#9b642c', text: '#6b4115' },
-  '平原与盆地': { fill: 'rgba(75,140,89,0.22)', stroke: '#3f7c4c', text: '#24522e' },
-  '沙漠': { fill: 'rgba(218,176,74,0.34)', stroke: '#b58420', text: '#7d590d' },
-  '海峡与运河': { fill: 'rgba(200,67,43,0.20)', stroke: '#c8432b', text: '#962815' }
+  '山脉': { fill: 'rgba(143,45,86,0.20)', stroke: '#8f2d56', text: '#6b1d3d', dash: [10, 4, 2, 4], hiFill: 'rgba(143,45,86,0.24)' },
+  '河流': { fill: 'rgba(2,119,189,0.20)', stroke: '#0277bd', text: '#0b5380', dash: [], hiFill: 'rgba(2,119,189,0.22)' },
+  '湖泊': { fill: 'rgba(38,142,188,0.45)', stroke: '#0f6a94', text: '#0b4f70', dash: [], hiFill: 'rgba(30,150,210,0.68)' },
+  '高原': { fill: 'rgba(168,68,28,0.22)', stroke: '#a8441c', text: '#732c10', dash: [], hiFill: 'rgba(180,92,42,0.24)' },
+  '平原与盆地': { fill: 'rgba(13,138,95,0.22)', stroke: '#0d8a5f', text: '#0b593e', dash: [9, 5], hiFill: 'rgba(22,155,104,0.24)' },
+  '沙漠': { fill: 'rgba(217,119,6,0.32)', stroke: '#d97706', text: '#8c4c04', dash: [2, 4], hiFill: 'rgba(235,168,38,0.32)' },
+  '海峡与运河': { fill: 'rgba(214,54,38,0.20)', stroke: '#d63626', text: '#962216', dash: [12, 4], hiFill: 'rgba(214,54,38,0.24)' }
 };
 
 let width = 0, height = 0, dpr = 1, minScale = 1, scale = 1, ox = 0, oy = 0;
@@ -317,21 +317,24 @@ function draw() {
     ctx.scale(scale, scale);
 
     const c = COLORS[selected.kind];
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     if (selected._ringPath) {
-      ctx.fillStyle = selected.kind === '湖泊' ? 'rgba(30,150,210,0.72)' : 'rgba(255,245,190,0.52)';
+      ctx.fillStyle = c.hiFill;
       ctx.fill(selected._ringPath);
       ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 4.2 / scale;
+      ctx.lineWidth = 4.4 / scale;
       ctx.stroke(selected._ringPath);
-      ctx.strokeStyle = '#b93622';
-      ctx.lineWidth = 2.2 / scale;
+      ctx.strokeStyle = c.stroke;
+      ctx.lineWidth = (selected.kind === '沙漠' ? 2.6 : 2.3) / scale;
+      if (c.dash.length) ctx.setLineDash(c.dash.map(v => v / scale));
       ctx.stroke(selected._ringPath);
+      ctx.setLineDash([]);
     }
     if (selected._linePath) {
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 5.2 / scale;
       ctx.stroke(selected._linePath);
-      ctx.strokeStyle = '#0e69a8';
+      ctx.strokeStyle = c.stroke;
       ctx.lineWidth = 2.8 / scale;
       ctx.stroke(selected._linePath);
     }
@@ -427,6 +430,7 @@ function show(item, zoom = false) {
   selected = item;
   const layer = checks.find(c => c.value === item.kind);
   if (layer && !layer.checked) layer.checked = true;
+  byId('card').style.borderLeftColor = (COLORS[item.kind]?.stroke) || '#126f68';
   byId('card').hidden = false;
   byId('kind').textContent = `${item.kind} · ${item.continent}`;
   byId('name').textContent = item.name;
