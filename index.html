@@ -885,7 +885,7 @@
     </footer>
   </div>
 
-<script>
+<script id="hub-app">
 (function () {
   var GITHUB_USER = 'citypaul716';
   var THEME_KEY = 'learning-hub-theme';
@@ -1356,6 +1356,35 @@
   state.sites = buildSitesFromRepos(initialCache ? initialCache.repos : []);
   renderAll();
   syncFromGitHub(false);
+})();
+</script>
+<script>
+(function () {
+  if (location.protocol !== 'https:') return;
+
+  // A cached homepage can outlive a Pages deployment. Revalidate only this URL.
+  var checking = false;
+  async function refreshCatalog() {
+    if (checking || document.hidden) return;
+    checking = true;
+    try {
+      var response = await fetch(location.href, { cache: 'no-cache', mode: 'same-origin' });
+      if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return;
+      var latest = new DOMParser().parseFromString(await response.text(), 'text/html');
+      var app = latest.getElementById('hub-app');
+      if (!app || app.textContent === document.getElementById('hub-app').textContent) return;
+      var key = 'learning-hub-last-refresh';
+      if (Date.now() - Number(sessionStorage.getItem(key)) < 60000) return;
+      sessionStorage.setItem(key, String(Date.now()));
+      location.reload();
+    } catch {
+      // Keep the current directory usable offline.
+    } finally {
+      checking = false;
+    }
+  }
+  window.addEventListener('pageshow', refreshCatalog);
+  document.addEventListener('visibilitychange', refreshCatalog);
 })();
 </script>
 </body>
