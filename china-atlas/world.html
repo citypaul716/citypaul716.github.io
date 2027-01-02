@@ -81,7 +81,7 @@ canvas:active{cursor:grabbing}
     <h1>世界山川河流互动图</h1>
     <p>高中世界地理核心 · 拖动平移 · 滚轮缩放 · 点击查看简介与读图思考</p>
   </div>
-  <a class="switch-btn" href="./?v=touch2">🏔️ 切换中国地理图</a><script type="text/javascript">if(location.protocol==="file:")document.currentScript.previousElementSibling.href="./中国山川河流互动图.html";</script>
+  <a class="switch-btn" href="./?v=border3">🏔️ 切换中国地理图</a><script type="text/javascript">if(location.protocol==="file:")document.currentScript.previousElementSibling.href="./中国山川河流互动图.html";</script>
 </header>
 <main>
 <aside id="sidebar" aria-label="图层与地名">
@@ -128,7 +128,7 @@ canvas:active{cursor:grabbing}
   </div>
   <p id="count" aria-live="polite"></p>
   <div id="results" aria-label="地名列表"></div>
-  <footer>自然地理与陆地国界来自 <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/">Natural Earth</a> 公共领域数据，国界为教学示意，精选高中世界地理核心山脉、河流、湖泊、地形区与海峡运河，仅供地理学习。中国详图请点击顶部切换。</footer>
+  <footer>中国范围采用本项目中国地图边界，参照自然资源部标准地图 GS(2023)2767；其他自然地理及国界数据来自 <a href="https://www.naturalearthdata.com/downloads/50m-cultural-vectors/">Natural Earth</a> 公共领域数据，国界为教学示意，精选高中世界地理核心山脉、河流、湖泊、地形区与海峡运河，仅供地理学习。中国详图请点击顶部切换。</footer>
 </aside>
 <section id="map" aria-label="世界自然地理互动地图">
   <canvas id="surface" tabindex="0" aria-label="世界互动地图"></canvas>
@@ -310,6 +310,8 @@ function draw() {
     ctx.stroke(chinaPath);
     ctx.fillStyle = '#666559';
     ctx.fill(chinaSeaPath);
+    ctx.lineWidth = 1.15 / scale;
+    ctx.stroke(chinaSeaPath);
   }
 
   // 背景大河大湖
