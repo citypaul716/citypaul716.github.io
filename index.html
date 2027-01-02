@@ -1241,11 +1241,11 @@
               '<span class="subject-pill">' + escapeHtml(site.category) + '</span>' +
             '</div>' +
           '</div>' +
-          '<h2 class="card-title"><a href="' + escapeHtml(safeUrl(site.url)) + '" target="_blank" rel="noopener">' + escapeHtml(site.title) + '</a></h2>' +
+          '<h2 class="card-title"><a href="' + escapeHtml(safeUrl(site.url)) + '">' + escapeHtml(site.title) + '</a></h2>' +
           '<p class="card-desc">' + escapeHtml(site.desc) + '</p>' +
           '<div class="card-tags">' + tagsHtml + '</div>' +
           '<div class="card-footer">' +
-            '<a class="open-btn" href="' + escapeHtml(safeUrl(site.url)) + '" target="_blank" rel="noopener">打开网页 →</a>' +
+            '<a class="open-btn" href="' + escapeHtml(safeUrl(site.url)) + '">打开网页 →</a>' +
             '<div class="card-meta">' +
               (dateStr ? '<span title="最近更新">' + escapeHtml(dateStr) + '</span>' : '') +
               '<a class="repo-link" href="' + escapeHtml(safeUrl(site.repoUrl)) + '" target="_blank" rel="noopener">仓库</a>' +
