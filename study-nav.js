@@ -7,6 +7,20 @@
   window.__STUDY_NAV_MOUNTED__ = true;
 
   var STORAGE_KEY = 'study-nav-state-v1';
+  var REPO_MAP = {
+    'tongbian-gushiwen': 'https://github.com/citypaul716/tongbian-gushiwen',
+    'periodic-table': 'https://github.com/citypaul716/periodic-table',
+    'battles-timeline': 'https://github.com/citypaul716/battles-timeline',
+    'china-atlas': 'https://github.com/citypaul716/citypaul716.github.io/tree/main/china-atlas',
+    'english-vocab': 'https://github.com/citypaul716/english-vocab',
+    'egame': 'https://github.com/yhqpop/egame'
+  };
+
+  function getRepoUrl() {
+    var seg = (location.pathname || '/').replace(/^\/+/, '').split('/')[0];
+    if (!seg) return '';
+    return REPO_MAP[seg] || ('https://github.com/citypaul716/' + encodeURIComponent(seg));
+  }
 
   function loadState() {
     try {
@@ -99,6 +113,7 @@
           '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>' +
           '</button>';
       } else {
+        var repoUrl = getRepoUrl();
         nav.innerHTML =
           '<button type="button" data-act="back" title="返回上一页">' +
           '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>返回</span>' +
@@ -107,6 +122,12 @@
           '<button type="button" data-act="home" title="回到知隅首页">' +
           '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>首页</span>' +
           '</button>' +
+          (repoUrl
+            ? '<span class="sep" aria-hidden="true"></span>' +
+              '<button type="button" data-act="repo" title="查看本项目源码">' +
+              '<svg viewBox="0 0 24 24"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg><span>源码</span>' +
+              '</button>'
+            : '') +
           '<button type="button" class="toggle" data-act="collapse" title="收起导航" aria-label="收起导航">×</button>';
       }
     }
@@ -174,6 +195,10 @@
       var act = btn.getAttribute('data-act');
       if (act === 'back') goBack();
       else if (act === 'home') goHome();
+      else if (act === 'repo') {
+        var u = getRepoUrl();
+        if (u) window.open(u, '_blank', 'noopener');
+      }
       else if (act === 'collapse') {
         collapsed = true;
         saved.collapsed = true;

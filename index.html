@@ -525,14 +525,14 @@
     background: rgba(0, 0, 0, 0.24);
   }
 
-  /* 书卷展陈网格 */
+  /* 书卷展陈网格（双列宽幅长方形卡片） */
   main {
     padding: 4px 0 46px;
   }
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
   }
 
@@ -540,7 +540,7 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    padding: 22px 22px 18px;
+    padding: 18px 22px 16px;
     border-radius: var(--radius-card);
     border: 1px solid var(--border);
     background: var(--surface);
@@ -582,8 +582,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card-head-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
   }
 
   /* 素雅单字方印（温润圆角） */
@@ -648,12 +655,13 @@
   }
 
   .card-title {
-    margin: 0 0 8px;
+    margin: 0;
     font-family: var(--font-serif);
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    line-height: 1.38;
+    line-height: 1.32;
+    min-width: 0;
   }
 
   .card-title a {
@@ -666,18 +674,22 @@
   }
 
   .card-desc {
-    margin: 0 0 15px;
+    margin: 0 0 14px;
     font-size: 13.5px;
     color: var(--ink-secondary);
-    line-height: 1.72;
+    line-height: 1.65;
     flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .card-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 16px;
+    margin: 0;
   }
 
   .tag {
@@ -693,25 +705,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding-top: 13px;
+    gap: 12px;
+    padding-top: 12px;
     border-top: 1px dashed var(--border);
+    flex-wrap: wrap;
   }
 
   .open-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 7px 17px;
+    padding: 6px 16px;
     border-radius: var(--radius-pill);
     border: 1px solid var(--ink);
     background: transparent;
     color: var(--ink);
     font-family: var(--font-serif);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
     transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   }
 
@@ -811,7 +826,7 @@
     border-bottom-color: var(--cinnabar-border);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 720px) {
     .container {
       padding: 0 16px;
     }
@@ -824,7 +839,7 @@
     .brand-logo {
       width: 48px;
       height: 48px;
-      border-radius: 10px;
+      border-radius: 12px;
     }
     .theme-toggle {
       padding: 6px 10px;
@@ -835,7 +850,7 @@
       gap: 14px;
     }
     .card {
-      padding: 18px 18px 16px;
+      padding: 16px 16px 14px;
     }
   }
 </style>
@@ -1266,21 +1281,19 @@
       html +=
         '<article class="card accent-' + escapeHtml(site.accent || 'other') + '">' +
           '<div class="card-head">' +
-            '<div class="card-seal" aria-hidden="true">' + escapeHtml(sealChar) + '</div>' +
+            '<div class="card-head-left">' +
+              '<div class="card-seal" aria-hidden="true">' + escapeHtml(sealChar) + '</div>' +
+              '<h2 class="card-title"><a href="' + escapeHtml(safeUrl(site.url)) + '">' + escapeHtml(site.title) + '</a></h2>' +
+            '</div>' +
             '<div class="card-badges">' +
               autoBadge +
               '<span class="subject-pill">' + escapeHtml(site.category) + '</span>' +
             '</div>' +
           '</div>' +
-          '<h2 class="card-title"><a href="' + escapeHtml(safeUrl(site.url)) + '">' + escapeHtml(site.title) + '</a></h2>' +
           '<p class="card-desc">' + escapeHtml(site.desc) + '</p>' +
-          '<div class="card-tags">' + tagsHtml + '</div>' +
           '<div class="card-footer">' +
+            '<div class="card-tags">' + tagsHtml + '</div>' +
             '<a class="open-btn" href="' + escapeHtml(safeUrl(site.url)) + '">展卷 →</a>' +
-            '<div class="card-meta">' +
-              (dateStr ? '<span title="最近更新">' + escapeHtml(dateStr) + '</span>' : '') +
-              '<a class="repo-link" href="' + escapeHtml(safeUrl(site.repoUrl)) + '" target="_blank" rel="noopener">源码</a>' +
-            '</div>' +
           '</div>' +
         '</article>';
     }
