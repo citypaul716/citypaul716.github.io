@@ -1,6 +1,6 @@
 {
-  "name": "交互式学习馆",
-  "short_name": "学习馆",
+  "name": "知隅",
+  "short_name": "知隅",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f8fafc",

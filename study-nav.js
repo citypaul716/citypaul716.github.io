@@ -85,7 +85,7 @@
     var nav = document.createElement('div');
     nav.className = 'nav' + (collapsed ? ' collapsed' : '');
     nav.setAttribute('role', 'navigation');
-    nav.setAttribute('aria-label', '学习馆导航');
+    nav.setAttribute('aria-label', '知隅导航');
 
     if (typeof saved.bottom === 'number' && saved.bottom >= 8 && saved.bottom <= window.innerHeight - 56) {
       nav.style.bottom = saved.bottom + 'px';
@@ -95,7 +95,7 @@
       nav.className = 'nav' + (collapsed ? ' collapsed' : '');
       if (collapsed) {
         nav.innerHTML =
-          '<button type="button" class="expand" data-act="expand" title="展开学习馆导航" aria-label="展开学习馆导航">' +
+          '<button type="button" class="expand" data-act="expand" title="展开知隅导航" aria-label="展开知隅导航">' +
           '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>' +
           '</button>';
       } else {
@@ -104,7 +104,7 @@
           '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span>返回</span>' +
           '</button>' +
           '<span class="sep" aria-hidden="true"></span>' +
-          '<button type="button" data-act="home" title="回到学习馆首页">' +
+          '<button type="button" data-act="home" title="回到知隅首页">' +
           '<svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg><span>首页</span>' +
           '</button>' +
           '<button type="button" class="toggle" data-act="collapse" title="收起导航" aria-label="收起导航">×</button>';
