@@ -68,10 +68,16 @@ aside{gap:7px;padding:12px}fieldset{gap:2px 8px}#results{flex:1 0 120px}#card{ma
 #card .row{margin-bottom:8px}
 #card button{font-weight:600}
 @media(max-width:650px){header{padding:9px 12px;gap:8px}h1{font-size:18px}.switch-btn{font-size:12px;padding:4px 10px}main{width:100%;max-width:100%}#map{height:52dvh;min-height:280px;width:100%}#sidebar{overflow:visible;width:100%;max-width:100%;min-width:0}#card{width:100%;max-width:100%}}
+
+@media(max-width:650px){
+  header{flex-wrap:nowrap}
+  #map{flex:none;height:clamp(250px,48dvh,420px);scroll-margin-top:8px}
+  #card{scroll-margin-top:8px}
+}
 </style>
 </head>
 <body>
-<header><div class="head-left"><h1>中国山川河流互动图</h1><p>拖动平移 · 滚轮或双指缩放 · 点击查看</p></div><a class="switch-btn" href="./world.html?v=view1">🌍 切换世界地理图</a><script type="text/javascript">if(location.protocol==="file:")document.currentScript.previousElementSibling.href="./世界山川河流互动图.html";</script></header>
+<header><div class="head-left"><h1>中国山川河流互动图</h1><p>拖动平移 · 滚轮或双指缩放 · 点击查看</p></div><a class="switch-btn" href="./world.html?v=mobile3">🌍 切换世界地理图</a><script type="text/javascript">if(location.protocol==="file:")document.currentScript.previousElementSibling.href="./世界山川河流互动图.html";</script></header>
 <main>
 <aside id="sidebar" aria-label="图层与地名"><article id="card" hidden><button id="close" aria-label="关闭详情">×</button><small id="kind"></small><h2 id="name"></h2><div class="row"><button id="locate">全国定位</button><button id="inspect">放大看范围</button></div><p id="detail"></p><section id="lesson" hidden><strong>高中地理 · 读图思考</strong><p id="question"></p>
 <details id="solution"><summary>查看解析</summary><p id="reason"></p></details></section>
@@ -644,7 +650,11 @@ function updateResults(){
     const title=document.createElement('span');title.textContent=item.name;
     const type=document.createElement('small');type.textContent=item.elevation?item.elevation+' 米':basinMap.has(item.name)?'河流 · 流域':item.kind;
     button.append(title,type);
-    button.addEventListener('click',()=>show(item,true));
+    button.addEventListener('click',()=>{
+      show(item,true);
+      if(window.matchMedia?.('(max-width:650px)').matches)
+      byId('map').scrollIntoView({block:'start'});
+    });
     return button;
   }));
   list.scrollTop=scroll;
